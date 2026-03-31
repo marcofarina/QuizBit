@@ -1,0 +1,144 @@
+% ============================================================
+%  domande.tex — Raccolta di domande di esempio
+%
+%  Questo file illustra tutti i tipi di domanda supportati:
+%    1. Testo semplice
+%    2. Codice inline nella domanda  (\texttt / \lstinline)
+%    3. Formula matematica nella domanda
+%    4. Formule matematiche nelle risposte
+%    5. Blocco di codice nella domanda (lstlisting)
+%    6. Codice inline nelle risposte
+%    7. Formula nella domanda e nelle risposte
+%    8. Blocco di codice + domanda testuale
+% ============================================================
+
+% ------------------------------------------------------------
+%  Tipo 1 — Testo semplice
+% ------------------------------------------------------------
+\begin{question}
+    Quale tra i seguenti comandi mostra in tempo reale i processi in esecuzione
+    con aggiornamento automatico?
+    \setoptions
+        {ps}
+        {jobs}
+        {htop}
+        {pgrep}
+        {3}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 2 — Codice inline nella domanda (\texttt)
+% ------------------------------------------------------------
+\begin{question}
+    Cosa visualizza il comando \texttt{whoami} nel terminale?
+    \setoptions
+        {La lista di tutti gli utenti del sistema}
+        {Il nome dell'utente attualmente attivo}
+        {Le informazioni sull'interfaccia di rete}
+        {I processi in esecuzione per l'utente corrente}
+        {2}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 3 — Formula matematica nella domanda
+% ------------------------------------------------------------
+\begin{question}
+    Quanti indirizzi host \textbf{utilizzabili} offre una subnet con prefisso
+    \( /28 \)? (La formula è \( 2^{32-n} - 2 \), dove \( n \) è la lunghezza
+    del prefisso.)
+    \setoptions
+        {12}
+        {14}
+        {16}
+        {30}
+        {2}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 4 — Formule matematiche nelle risposte
+% ------------------------------------------------------------
+\begin{question}
+    Qual è la conversione in binario del numero decimale \( 200 \)?
+    \setoptions
+        {\( 11001000_2 \)}
+        {\( 11000100_2 \)}
+        {\( 10101000_2 \)}
+        {\( 11010000_2 \)}
+        {1}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 5 — Blocco di codice nella domanda (bash)
+% ------------------------------------------------------------
+\begin{question}
+    Osserva il seguente script Bash:
+    \begin{lstlisting}[language=bash]
+#!/bin/bash
+COUNT=0
+for FILE in /etc/*.conf; do
+    if [ -f "$FILE" ]; then
+        COUNT=$((COUNT + 1))
+    fi
+done
+echo "Trovati $COUNT file"
+    \end{lstlisting}
+    Cosa fa questo script?
+    \setoptions
+        {Crea \texttt{\$COUNT} file con estensione \texttt{.conf} in \texttt{/etc}}
+        {Conta i file regolari con estensione \texttt{.conf} nella directory \texttt{/etc}}
+        {Rinomina tutti i file \texttt{.conf} aggiungendo un numero progressivo}
+        {Elimina i file \texttt{.conf} duplicati in \texttt{/etc}}
+        {2}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 6 — Codice inline nelle risposte
+% ------------------------------------------------------------
+\begin{question}
+    Quale comando crea la struttura di directory
+    \texttt{/home/marco/progetto/src} in un solo passo,
+    anche se le directory intermedie non esistono?
+    \setoptions
+        {\texttt{mkdir /home/marco/progetto/src}}
+        {\texttt{mkdir -r /home/marco/progetto/src}}
+        {\texttt{mkdir -p /home/marco/progetto/src}}
+        {\texttt{mkdirs /home/marco/progetto/src}}
+        {3}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 7 — Formula nella domanda e nelle risposte (networking)
+% ------------------------------------------------------------
+\begin{question}
+    Quale subnet mask corrisponde alla notazione CIDR \( /24 \)?
+    Ricorda che i bit della maschera sono i primi \( n \) bit a~1
+    seguiti da \( 32 - n \) bit a~0.
+    \setoptions
+        {\texttt{255.255.0.0} \quad (\( 2^{16} \) bit a 1)}
+        {\texttt{255.0.0.0} \quad (\( 2^{8} \) bit a 1)}
+        {\texttt{255.255.255.128} \quad (\( 2^{25} \) bit a 1)}
+        {\texttt{255.255.255.0} \quad (\( 2^{24} \) bit a 1)}
+        {4}
+\end{question}
+
+% ------------------------------------------------------------
+%  Tipo 8 — Blocco di codice Python + domanda analitica
+% ------------------------------------------------------------
+\begin{question}
+    Osserva il seguente codice Python:
+    \begin{lstlisting}[language=Python]
+def process_data(items):
+    result = []
+    for item in items:
+        if isinstance(item, int) and item > 0:
+            result.append(item * 2)
+    return result
+    \end{lstlisting}
+    Cosa restituirà la chiamata \lstinline{process_data([1, -2, "3", 4, 0])}?
+    \setoptions
+        {\texttt{[2, 8]}}
+        {\texttt{[2, -4, 8]}}
+        {\texttt{[2, 8, 0]}}
+        {\texttt{[2, "6", 8]}}
+        {1}
+\end{question}

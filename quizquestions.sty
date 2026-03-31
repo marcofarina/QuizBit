@@ -1,0 +1,83 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{quizquestions}[2025/11/20 Logica domande a risposta multipla]
+
+% Pacchetti necessari per la logica
+\RequirePackage{amsmath}
+\RequirePackage{listings}  % Fix: era mancante; necessario per lstlisting/lstinline nelle domande
+\RequirePackage{xcolor}
+\RequirePackage{ifthen}
+\RequirePackage{needspace}
+
+% --- Variabili Interne ---
+\newcommand{\qq@mode}{2} % Variabile locale per la modalità
+\newcommand{\@quiz@opt@a}{}
+\newcommand{\@quiz@opt@b}{}
+\newcommand{\@quiz@opt@c}{}
+\newcommand{\@quiz@opt@d}{}
+\newcommand{\@quiz@ans}{}
+
+% --- Comando per settare la modalità (chiamato dalla classe) ---
+\newcommand{\setquizmode}[1]{\renewcommand{\qq@mode}{#1}}
+
+% --- Simboli per le opzioni ---
+% Fix: rimosso wasysym (causava conflitti con amssymb).
+% $\bigcirc$ e $\bullet$ sono disponibili nel LaTeX base senza pacchetti aggiuntivi.
+\newcommand{\@quiz@opencircle}{$\bigcirc$}
+\newcommand{\@quiz@filledcircle}{$\bullet$}
+
+% --- Formattazione singola opzione ---
+\newcommand{\@quiz@format@option}[3]{%
+    \ifnum\qq@mode=1 % SOLUZIONI
+        \ifnum#2=1
+            \item[\textbf{\@quiz@filledcircle}] #1 % Cerchio pieno = risposta corretta
+        \else
+            \item[\@quiz@opencircle] #1
+        \fi
+    \else\ifnum\qq@mode=3 % LETTERE
+        \item[#3)] #1
+    \else % STUDENTE (Default)
+        \item[\@quiz@opencircle] #1
+    \fi\fi
+}
+
+% Wrapper per le opzioni A–D
+\newcommand{\@quiz@optiona}[2]{\@quiz@format@option{#1}{#2}{A}}
+\newcommand{\@quiz@optionb}[2]{\@quiz@format@option{#1}{#2}{B}}
+\newcommand{\@quiz@optionc}[2]{\@quiz@format@option{#1}{#2}{C}}
+\newcommand{\@quiz@optiond}[2]{\@quiz@format@option{#1}{#2}{D}}
+
+% --- Configurazione Domanda ---
+\newcommand{\setoptions}[5]{%
+    \def\@quiz@opt@a{#1}%
+    \def\@quiz@opt@b{#2}%
+    \def\@quiz@opt@c{#3}%
+    \def\@quiz@opt@d{#4}%
+    \def\@quiz@ans{#5}%
+}
+
+% --- Ambiente Question ---
+\newenvironment{question}{%
+    \needspace{4\baselineskip}% Evita che una domanda venga spezzata male
+    \item % Questo item appartiene all'enumerate principale nel main
+    % Reset variabili
+    \let\@quiz@opt@a\@empty
+    \let\@quiz@opt@b\@empty
+    \let\@quiz@opt@c\@empty
+    \let\@quiz@opt@d\@empty
+    \let\@quiz@ans\@empty
+}{%
+    % Controllo errore: \setoptions deve essere chiamato prima di chiudere l'ambiente
+    \ifx\@quiz@ans\@empty
+        \PackageError{quizquestions}{Opzioni non definite per questa domanda}%
+            {Usa \string\setoptions{A}{B}{C}{D}{N} prima di \string\end{question}}%
+    \else
+        % Stampa opzioni
+        \begin{enumerate}[leftmargin=1.2cm, label={}, topsep=2pt, itemsep=0pt]
+            \@quiz@optiona{\@quiz@opt@a}{\ifnum\@quiz@ans=1 1\else 0\fi}
+            \@quiz@optionb{\@quiz@opt@b}{\ifnum\@quiz@ans=2 1\else 0\fi}
+            \@quiz@optionc{\@quiz@opt@c}{\ifnum\@quiz@ans=3 1\else 0\fi}
+            \@quiz@optiond{\@quiz@opt@d}{\ifnum\@quiz@ans=4 1\else 0\fi}
+        \end{enumerate}
+    \fi
+    \vspace{0.5em}
+}

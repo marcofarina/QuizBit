@@ -1,0 +1,298 @@
+% Usa l'opzione [soluzioni] per vedere le risposte corrette
+% Usa l'opzione [lettere] per vedere A, B, C, D
+% Nessuna opzione = versione studente
+% Opzioni disponibili:
+%   [soluzioni]  → mostra le risposte corrette (cerchio pieno)
+%   [lettere]    → mostra A) B) C) D) invece dei cerchi
+%   (nessuna)    → versione studente con cerchi vuoti
+\documentclass[lettere]{quizbit}
+
+\usepackage{booktabs} % opzionale: per tabelle con filet professionali
+
+\begin{document}
+
+% Genera la copertina
+\makequizheader
+  {logo.png}                                    % Logo
+  {Sistemi e Reti}                              % Materia
+  {Sistemi operativi e comandi Linux}           % Titolo
+  {marzo 2026}                                  % Data
+  {90 minuti}                                   % Durata
+  {45 punti totali}                             % Punteggio
+  {                                             % Istruzioni
+    La verifica è composta da tre sezioni che valutano \textbf{conoscenze}, \textbf{abilità} e \textbf{competenze}.
+
+    \medskip
+
+    \textbf{Sezione 1 -- Conoscenze} (15 punti): 15 domande a risposta chiusa. Ogni risposta corretta vale 1 punto. Le risposte sbagliate o lasciate in bianco valgono 0 punti. Le risposte vanno riportate sul retro di questo foglio annerendo il cerchio corrispondente.
+
+    \medskip
+
+    \textbf{Sezione 2 -- Abilità} (20 punti): esercizi di analisi e completamento.
+    \begin{itemize}
+        \item Parte base (esercizi 1 e 2): 10 punti.
+        \item Parte avanzata (esercizio 3): 10 punti aggiuntivi.
+    \end{itemize}
+
+    \textbf{Sezione 3 -- Competenze} (10 punti): uno scenario operativo in cui scrivere autonomamente la sequenza di comandi. \textbf{Solo per chi ha completato le sezioni precedenti.}
+
+    \medskip
+
+    \begin{tabular}{@{}ll@{}}
+        Sezioni 1 + 2 base (max 25 punti): & voto massimo \textbf{8} \\
+        Tutte le sezioni (max 45 punti):    & voto massimo \textbf{10} \\
+    \end{tabular}
+
+    \medskip
+
+    La sufficienza è raggiunta con 15/25 punti nella parte base.
+  }
+
+% ============================================================
+%  SEZIONE 1 - CONOSCENZE (quiz a risposta multipla)
+% ============================================================
+\section{Sezione 1 -- Conoscenze (15 punti)}
+
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=1em]
+    \input{domande.tex}
+\end{enumerate}
+
+%\newpage
+
+% ============================================================
+%  SEZIONE 2 - ABILITÀ
+% ============================================================
+\section{Sezione 2 -- Abilità (20 punti)}
+
+% ---- ESERCIZIO 1 (base) ----
+\subsection*{Esercizio 1 -- Lettura di un output (5 punti, base)}
+
+Osserva il seguente output del comando \texttt{ls -la /home/progetti}:
+
+\begin{Verbatim}[fontsize=\small]
+totale 28
+drwxr-xr-x  4 root     staff   4096 mar 10 09:00 .
+drwxr-xr-x 12 root     root    4096 mar  1 08:00 ..
+-rw-rw-r--  1 alice    staff   2048 mar 10 08:45 relazione.txt
+-rwxr-----  1 bob      staff   8192 mar  9 14:30 analisi.sh
+drw-r-----  2 alice    staff   4096 mar  8 11:00 dati_riservati
+-rw-r--r--  1 charlie  staff   1024 mar 10 09:00 note.txt
+\end{Verbatim}
+
+Rispondi alle seguenti domande:
+
+\begin{enumerate}
+    \item \textbf{(1 punto)} Chi è il proprietario del file \texttt{analisi.sh} e a quale gruppo appartiene?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(1 punto)} L'utente \texttt{charlie}, che appartiene al gruppo \texttt{staff}, può modificare il file \texttt{relazione.txt}? Motiva la risposta analizzando i permessi.
+
+    \vspace{2.5cm}
+
+    \item \textbf{(1 punto)} Un utente di nome \texttt{david}, che \textbf{non} appartiene al gruppo \texttt{staff}, può eseguire il file \texttt{analisi.sh}? Motiva la risposta.
+
+    \vspace{2.5cm}
+
+    \item \textbf{(1 punto)} Che tipo di elemento è \texttt{dati\_riservati}? Come lo riconosci dall'output?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(1 punto)} L'utente \texttt{alice} può accedere alla directory \texttt{dati\_riservati} con il comando \texttt{cd}? Perché?
+
+    \vspace{2.5cm}
+\end{enumerate}
+
+%\newpage
+
+% ---- ESERCIZIO 2 (base) ----
+\subsection*{Esercizio 2 -- Completa la sequenza di comandi (5 punti, base)}
+
+L'obiettivo è creare la seguente struttura nella home dell'utente \texttt{marco}:
+
+\begin{Verbatim}[fontsize=\small]
+/home/marco/
++-- progetto/
+    +-- src/
+    |   +-- main.py
+    +-- docs/
+        +-- README.txt
+\end{Verbatim}
+
+Alcuni comandi sono già forniti. Completa gli spazi vuoti con il comando corretto.
+
+\begin{Verbatim}[fontsize=\small, commandchars=\\\{\}]
+$ cd /home/marco
+
+$ \underline{                                        }        \textrm{\textit{(1) crea la cartella progetto}}
+
+$ \underline{                                        }        \textrm{\textit{(2) crea le sottocartelle src e docs}}
+
+$ cd progetto/src
+
+$ touch main.py
+
+$ \underline{                                        }        \textrm{\textit{(3) torna nella cartella docs}}
+
+$ \underline{                                        }        \textrm{\textit{(4) crea il file README.txt}}
+
+$ \underline{                                        }        \textrm{\textit{(5) verifica la struttura creata}}
+\end{Verbatim}
+
+%\newpage
+
+% ---- ESERCIZIO 3 (avanzato) ----
+\subsection*{Esercizio 3 -- Analisi di uno scenario con errori (10 punti, avanzato)}
+
+L'utente \texttt{studente} esegue i seguenti comandi sul terminale. Alcuni producono errori. Per ciascun passo, spiega cosa succede e, in caso di errore, indica la causa e il comando corretto.
+
+\begin{Verbatim}[fontsize=\small, numbers=left]
+studente@linux:~$ pwd
+/home/studente
+
+studente@linux:~$ mkdir compiti
+
+studente@linux:~$ cd compiti
+
+studente@linux:~/compiti$ touch esercizio1.txt
+
+studente@linux:~/compiti$ ls -l esercizio1.txt
+-rw-r--r-- 1 studente studente 0 mar 10 10:00 esercizio1.txt
+
+studente@linux:~/compiti$ chmod 000 esercizio1.txt
+
+studente@linux:~/compiti$ cat esercizio1.txt
+cat: esercizio1.txt: Permesso negato
+
+studente@linux:~/compiti$ sudo cat esercizio1.txt
+
+studente@linux:~/compiti$ chmod 644 esercizio1.txt
+
+studente@linux:~/compiti$ cat /etc/shadow
+cat: /etc/shadow: Permesso negato
+
+studente@linux:~/compiti$ rm -r /home/studente/compiti
+
+studente@linux:~/compiti$ ls
+ls: impossibile accedere a '.': Nessun file o directory
+\end{Verbatim}
+
+\textbf{Domande:}
+\begin{enumerate}
+    \item \textbf{(2 punti)} Cosa fa il comando alla riga 4? Dopo la sua esecuzione, cosa conterrà la directory corrente?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(2 punti)} Dopo il comando \texttt{chmod 000} alla riga 10, quali permessi ha il file \texttt{esercizio1.txt}? Perché il \texttt{cat} alla riga 12 fallisce?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(2 punti)} Perché il comando \texttt{sudo cat esercizio1.txt} alla riga 14 funziona nonostante i permessi siano \texttt{000}? Che cosa visualizza?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(2 punti)} Perché il comando \texttt{cat /etc/shadow} alla riga 18 fallisce? Come si potrebbe leggere quel file?
+
+    \vspace{2.5cm}
+
+    \item \textbf{(2 punti)} Dopo il comando alla riga 20, il comando \texttt{ls} alla riga 22 produce un errore. Spiega cosa è successo e perché il prompt indica ancora \texttt{\textasciitilde/compiti}.
+
+    \vspace{2.5cm}
+\end{enumerate}
+
+%\newpage
+
+% ============================================================
+%  SEZIONE 3 - COMPETENZE
+% ============================================================
+\section{Sezione 3 -- Competenze (10 punti, avanzato)}
+
+\subsection*{Esercizio 4 -- Scenario operativo: il server condiviso}
+
+\textbf{Scenario:} sei l'amministratore di un server Linux utilizzato da tre reparti di un'azienda: \textbf{sviluppo}, \textbf{marketing} e \textbf{amministrazione}. Devi configurare il sistema in modo che:
+
+\begin{enumerate}
+    \item Esista una directory \texttt{/dati} contenente tre sottocartelle, una per ciascun reparto: \texttt{sviluppo}, \texttt{marketing} e \texttt{amministrazione}.
+    \item Per ciascun reparto esista un gruppo Linux con lo stesso nome (es.\ il gruppo \texttt{sviluppo} per il reparto sviluppo).
+    \item Ogni cartella di reparto appartenga al gruppo corrispondente.
+    \item I membri di ciascun gruppo possano \textbf{leggere e scrivere} nella propria cartella.
+    \item Gli utenti che \textbf{non} appartengono al gruppo non devono avere \textbf{alcun permesso} sulla cartella (né lettura, né scrittura, né accesso).
+    \item Esista anche una cartella \texttt{/dati/condivisa} leggibile da \textbf{tutti} gli utenti del sistema ma scrivibile \textbf{solo} dal gruppo \texttt{amministrazione}.
+\end{enumerate}
+
+\textbf{Consegna:} scrivi la sequenza completa dei comandi necessari per realizzare questa configurazione, partendo da zero. Usa \texttt{sudo} dove necessario. Per ogni comando, scrivi un breve commento che ne spieghi lo scopo.
+
+\vfill
+
+% ============================================================
+%  SOLUZIONI (commentate)
+% ============================================================
+
+%\newpage
+%\section*{Soluzioni}
+%
+%\subsection*{Sezione 1 -- Conoscenze}
+%
+%\begin{enumerate}
+%    \item B \quad 2. B \quad 3. B \quad 4. B \quad 5. B
+%    \item[6.] C \quad 7. A \quad 8. A \quad 9. A \quad 10. A
+%    \item[11.] B \quad 12. B \quad 13. B \quad 14. B \quad 15. B
+%\end{enumerate}
+%
+%\subsection*{Esercizio 1 -- Lettura di un output}
+%
+%\begin{enumerate}
+%    \item Il proprietario è \texttt{bob}, il gruppo è \texttt{staff}.
+%    \item Sì. \texttt{charlie} appartiene al gruppo \texttt{staff}. I permessi del gruppo su \texttt{relazione.txt} sono \texttt{rw-}, quindi può leggere e scrivere.
+%    \item No. \texttt{david} non è il proprietario né membro del gruppo \texttt{staff}. I permessi per ``others'' sono \texttt{---}, quindi non ha alcun permesso (né lettura, né esecuzione).
+%    \item È una directory. Si riconosce dalla lettera \texttt{d} all'inizio della stringa di permessi (\texttt{drw-r-----}).
+%    \item No. Pur essendo proprietaria, i permessi del proprietario sono \texttt{rw-} (manca la \texttt{x}). Senza il permesso di esecuzione sulla directory, non è possibile usare \texttt{cd} per entrarvi.
+%\end{enumerate}
+%
+%\subsection*{Esercizio 2 -- Completa la sequenza}
+%
+%\begin{enumerate}
+%    \item \texttt{mkdir progetto}
+%    \item \texttt{mkdir progetto/src progetto/docs} \quad (oppure \texttt{mkdir -p progetto/src progetto/docs})
+%    \item \texttt{cd ../docs} \quad (oppure \texttt{cd /home/marco/progetto/docs})
+%    \item \texttt{touch README.txt}
+%    \item \texttt{ls -R /home/marco/progetto} \quad (oppure \texttt{ls -R \textasciitilde/progetto})
+%\end{enumerate}
+%
+%\subsection*{Esercizio 3 -- Analisi di uno scenario con errori}
+%
+%\begin{enumerate}
+%    \item Il comando \texttt{mkdir compiti} crea una nuova directory chiamata \texttt{compiti} nella home dell'utente. Dopo la sua esecuzione, dentro la home esiste la cartella \texttt{compiti} (vuota).
+%    \item Dopo \texttt{chmod 000} i permessi diventano \texttt{---------} (nessun permesso per nessuno). Il \texttt{cat} fallisce perché l'utente \texttt{studente}, pur essendo il proprietario, non ha più il permesso di lettura sul file.
+%    \item \texttt{sudo} esegue il comando come utente \texttt{root}, il quale non è soggetto ai normali controlli di permesso. Il file è vuoto (0 byte), quindi \texttt{sudo cat} non visualizza nulla.
+%    \item Il file \texttt{/etc/shadow} contiene gli hash delle password di sistema ed è leggibile solo da root. L'utente \texttt{studente} non ha i permessi. Per leggerlo, dovrebbe usare \texttt{sudo cat /etc/shadow}.
+%    \item Il comando \texttt{rm -r} ha rimosso ricorsivamente la directory \texttt{compiti} e tutto il suo contenuto. Il prompt mostra ancora \texttt{\textasciitilde/compiti} perché la shell ricorda il percorso corrente, ma la directory non esiste più sul disco. L'\texttt{ls} fallisce perché la directory corrente (``\texttt{.}'') non è più raggiungibile nel file system.
+%\end{enumerate}
+%
+%\subsection*{Esercizio 4 -- Scenario operativo: il server condiviso}
+%
+%\begin{Verbatim}[fontsize=\small]
+%# Creare la struttura di directory
+%sudo mkdir -p /dati/sviluppo /dati/marketing /dati/amministrazione /dati/condivisa
+%
+%# Creare i gruppi
+%sudo groupadd sviluppo
+%sudo groupadd marketing
+%sudo groupadd amministrazione
+%
+%# Assegnare i gruppi alle directory
+%sudo chgrp sviluppo /dati/sviluppo
+%sudo chgrp marketing /dati/marketing
+%sudo chgrp amministrazione /dati/amministrazione
+%sudo chgrp amministrazione /dati/condivisa
+%
+%# Permessi delle cartelle di reparto: proprietario e gruppo rwx, altri niente
+%sudo chmod 770 /dati/sviluppo
+%sudo chmod 770 /dati/marketing
+%sudo chmod 770 /dati/amministrazione
+%
+%# Cartella condivisa: tutti leggono (r-x), solo gruppo amministrazione scrive
+%sudo chmod 775 /dati/condivisa
+%\end{Verbatim}
+
+\end{document}
