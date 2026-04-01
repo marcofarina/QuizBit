@@ -24,11 +24,15 @@ Any modern TeX distribution (TeX Live 2020+, MiKTeX, MacTeX) with the following 
 
 ```
 QuizBit/
-├── quizbit.cls          # Main class — layout, cover page, headers
-├── quizquestions.sty    # Question logic — modes, answer rendering
-├── main.tex             # Example document
-├── domande.tex          # Example questions (included by main.tex)
-└── logo.png             # Optional logo for the cover page
+├── template/
+│   ├── quizbit.cls          # Main class — layout, cover page, headers
+│   ├── quizquestions.sty    # Question logic — modes, answer rendering
+│   ├── main.tex             # Example document
+│   ├── domande.tex          # Example questions (included by main.tex)
+│   └── logo.png             # Optional logo for the cover page
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ## Usage
