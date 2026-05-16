@@ -74,6 +74,25 @@ The `\makequizheader` command generates the cover page. It takes 7 arguments:
   {Instructions...} % 7. Instructions box content (supports full LaTeX)
 ```
 
+### Back of the Cover Page
+
+By default the back of the cover page is left blank (for two-sided printing).
+Use `\setcoverback` in the preamble to place arbitrary content there instead —
+an optical-mark answer sheet, a formula sheet, extra instructions, and so on:
+
+```latex
+\setcoverback{Any LaTeX content here}
+```
+
+To insert an external PDF (e.g. a scannable answer sheet), load `pdfpages`:
+
+```latex
+\usepackage{pdfpages}
+\setcoverback{\includepdf[pages=1]{answer-sheet.pdf}}
+```
+
+If `\setcoverback` is never called, the behaviour is unchanged (blank back page).
+
 ## Writing Questions
 
 All questions go inside an `enumerate` environment in the main document:

@@ -76,7 +76,19 @@
     \fi
 }
 
-% --- 6. Comando Copertina ---
+% --- 6. Retro della copertina (opzionale) ---
+% Per default il retro della copertina è una pagina bianca. Con \setcoverback
+% il docente può inserirvi un contenuto qualsiasi: un foglio risposte a lettura
+% ottica, un formulario, istruzioni aggiuntive, ecc. Per inserire un PDF esterno
+% servono il pacchetto pdfpages e \setcoverback{\includepdf{file.pdf}}.
+\newif\ifquizbit@coverback
+\newcommand{\quizbit@coverbackcontent}{}
+\newcommand{\setcoverback}[1]{%
+    \quizbit@coverbacktrue
+    \renewcommand{\quizbit@coverbackcontent}{#1}%
+}
+
+% --- 7. Comando Copertina ---
 \newcommand{\makequizheader}[7]{%
     % Salva metadata per gli header delle pagine successive
     \renewcommand{\quiz@headmateria}{#2}%
@@ -119,7 +131,12 @@
         \end{minipage}}
         \vfill
     \end{titlepage}
-    % Fix: \cleardoublepage (ridefinito sopra) gestisce correttamente la pagina bianca
-    % di verso; non serve \thispagestyle{empty} qui.
-    \cleardoublepage
+    % Retro della copertina: contenuto opzionale impostato con \setcoverback;
+    % altrimenti la consueta pagina bianca di verso. \cleardoublepage (ridefinito
+    % sopra) gestisce correttamente la pagina bianca di verso.
+    \ifquizbit@coverback
+        \quizbit@coverbackcontent
+    \else
+        \cleardoublepage
+    \fi
 }
